@@ -88,7 +88,8 @@ gateway MCP endpoint at `http://127.0.0.1:9765/mcp`.
 
 - `marmoset-scene` — inspect/import/save scenes, assign explicit PBR maps, control visibility,
   and render cameras.
-- `marmoset-lookdev` — inspect material slots and frame a hero object or the whole scene.
+- `marmoset-lookdev` — inspect material slots, frame a hero object or the whole scene,
+  and configure camera tone mapping and exposure. Toolbag does not expose an OCIO transform API.
 - `marmoset-diagnostics` — inspect GPU/renderer/preferences, find missing textures, release
   unused resources, inspect tooltip database availability, and control tooltip display.
 
@@ -103,6 +104,7 @@ gateway MCP endpoint at `http://127.0.0.1:9765/mcp`.
 - `marmoset_scene__render_camera`
 - `marmoset_lookdev__inspect_materials`
 - `marmoset_lookdev__frame_subject`
+- `marmoset_lookdev__configure_color_output`
 - `marmoset_diagnostics__inspect_runtime`
 - `marmoset_diagnostics__validate_assets`
 - `marmoset_diagnostics__set_display_tooltips`
