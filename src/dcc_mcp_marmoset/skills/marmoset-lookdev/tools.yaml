@@ -47,7 +47,7 @@ tools:
       on-failure: [marmoset_scene__inspect_scene]
 
   - name: configure_color_output
-    description: Configure the active Toolbag camera tone mapper and exposure; reports that Toolbag has no OCIO transform API.
+    description: Configure the active Toolbag camera tone mapper and exposure; this adapter reports OCIO transforms as unsupported.
     source_file: scripts/configure_color_output.py
     input_schema:
       type: object
