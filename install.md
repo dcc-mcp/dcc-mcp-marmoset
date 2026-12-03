@@ -116,7 +116,7 @@ dcc-mcp-marmoset status --json
 dcc-mcp-marmoset verify --json
 ```
 
-Verification checks, in order:
+Verification checks include:
 
 1. receipt ownership and exact plugin target;
 2. recorded file SHA-256 digests and `server_path.txt`;
@@ -203,9 +203,10 @@ only when the result reports a locked path or pending cleanup.
   the exact interpreter passed to `--python`, then repeat the plan.
 - `server_path_stale`: the plugin points at a different or removed adapter
   executable. Run a receipted repair/upgrade from the owning interpreter.
-- `bootstrap_error`: inspect `DCC-MCP/bootstrap-error.json`. It records UTC
-  timestamp, bootstrap stage, error class, message, and traceback while the same
-  failure remains visible in Toolbag's native error UI.
+- `bootstrap_error`: inspect `DCC-MCP/bootstrap-error.json`. It records the UTC
+  timestamp, bootstrap stage, error class, and a sanitized message; it does not
+  contain a traceback. The plugin also reports the failure to Toolbag's error
+  log.
 - `sidecar_not_ready`: refresh and launch DCC-MCP in Toolbag, keep its window
   open, then repeat `verify`.
 - `windows_file_lock`: save work, close/restart only the reported Toolbag host,
