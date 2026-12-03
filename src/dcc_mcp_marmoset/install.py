@@ -77,7 +77,7 @@ except (ImportError, KeyError, TypeError, ValueError):
 RECEIPT_VERSION = 1
 DCC_TYPE = "marmoset"
 DISTRIBUTION_NAME = "dcc-mcp-marmoset"
-MIN_CORE_VERSION = "0.20.14"
+MIN_CORE_VERSION = "0.22.2"
 PLUGIN_NAME = "DCC-MCP"
 LEGACY_PLUGIN_NAME = "dcc_mcp_marmoset"
 LIFECYCLE_COMMANDS = frozenset({"install", "status", "verify", "uninstall", "upgrade"})

@@ -184,16 +184,11 @@ def test_report_schema_version_ignores_cores_artifact_revision(tmp_path, capsys)
         == (install.load_install_sop_schema()["properties"]["schema_version"]["const"])
     )
     # Core only separates the artifact revision from the document version from
-    # 0.20.34 on, and the declared floor is 0.20.14; below that both are 1 and a
-    # report has nothing to get wrong, so only assert the two apart when they
-    # are actually distinguishable.
-    if artifact_revision != install.INSTALL_SOP_DOCUMENT_SCHEMA_VERSION:
-        install.main(
-            ["install", "--json", "--dry-run", "--receipt-path", str(tmp_path / "guard.json")]
-        )
-        report = json.loads(capsys.readouterr().out)
-        assert report["schema_version"] == install.INSTALL_SOP_DOCUMENT_SCHEMA_VERSION
-        assert report["schema_version"] != artifact_revision
+    assert artifact_revision != install.INSTALL_SOP_DOCUMENT_SCHEMA_VERSION
+    install.main(["install", "--json", "--dry-run", "--receipt-path", str(tmp_path / "guard.json")])
+    report = json.loads(capsys.readouterr().out)
+    assert report["schema_version"] == install.INSTALL_SOP_DOCUMENT_SCHEMA_VERSION
+    assert report["schema_version"] != artifact_revision
 
 
 def test_interpreter_probe_reports_the_artifact_revision_not_the_document_field():
@@ -855,7 +850,7 @@ def test_shared_schema_is_the_only_install_contract():
     assert install.load_install_sop_schema() == load_install_sop_schema()
     vendored = root / "src" / "dcc_mcp_marmoset" / "schemas"
     assert not list(vendored.glob("adapter-install-sop-*.json"))
-    assert "dcc-mcp-core>=0.20.14,<1.0.0" in (root / "pyproject.toml").read_text(encoding="utf-8")
+    assert "dcc-mcp-core>=0.22.2,<1.0.0" in (root / "pyproject.toml").read_text(encoding="utf-8")
 
 
 def test_bootstrap_capture_preserves_hostile_baseexception_identity(tmp_path, monkeypatch):
