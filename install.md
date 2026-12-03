@@ -124,10 +124,13 @@ Verification checks include:
 4. fail-visible Toolbag bootstrap diagnostics; and
 5. Core sidecar readiness plus the typed `marmoset_scene__ping` tool.
 
-Exit `0` with `verify.directly_usable=true` means a live Toolbag instance is
-callable. Installed files alone are not readiness. If Toolbag is closed, the
-plugin window is closed, or the bridge is not registered, verify returns exit
-`40` and one exact start-and-verify next step.
+Exit `0` with `verify.directly_usable=true` means a registered Toolbag instance
+passed the typed ping. Installed files alone are not readiness. Verification
+selects by DCC type, not by the receipted host instance: with multiple Toolbag
+instances it may probe a different instance. Inspect the readiness entry and
+confirm it identifies the intended instance before relying on the result. If no
+matching sidecar is ready, verify returns exit `40` with a start-and-verify
+next step.
 
 For additional runtime inspection:
 
