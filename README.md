@@ -45,16 +45,21 @@ readiness path for adapters, skills, and live host sessions:
 
 ```powershell
 powershell -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+```
+
+The installer adds the CLI to the user `PATH` but does not update the current
+session. Open a **new terminal**, then verify the installation:
+
+```powershell
 dcc-mcp-cli doctor
 ```
 
 Run the universal plan for this adapter. The CLI resolves a published adapter
-release and reports host readiness; review the plan before execution:
+release and emits an install plan; review the plan before execution:
 
 ```powershell
 dcc-mcp-cli install --dcc-type marmoset
 dcc-mcp-cli install --dcc-type marmoset --execute --json
-dcc-mcp-cli wait-ready --dcc-type marmoset --timeout-secs 60
 ```
 
 The package wheel is also published directly. This is a supplement for Python

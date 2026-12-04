@@ -14,9 +14,23 @@ script, then use it for discovery, readiness, and skill loading:
 
 ```powershell
 powershell -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+```
+
+The installer adds the CLI to the user `PATH` but does not update the current
+session. Open a **new terminal** before running any `dcc-mcp-cli` command, then
+verify the installation:
+
+```powershell
 dcc-mcp-cli doctor
 dcc-mcp-cli install --dcc-type marmoset
 dcc-mcp-cli install --dcc-type marmoset --execute --json
+```
+
+`install` only installs adapter files; it does not register a running host. A
+`wait-ready` call here would find zero instances and time out. Start the plugin
+as described in [Install](#install) first, then check readiness:
+
+```powershell
 dcc-mcp-cli wait-ready --dcc-type marmoset --timeout-secs 60
 ```
 
