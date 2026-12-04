@@ -7,6 +7,23 @@ Its raw instructions URL is:
 https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-marmoset/main/install.md
 ```
 
+## Standard CLI path
+
+Install the official DCC-MCP CLI from the Core release assets or its installer
+script, then use it for discovery, readiness, and skill loading:
+
+```powershell
+powershell -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+dcc-mcp-cli doctor
+dcc-mcp-cli install --dcc-type marmoset
+dcc-mcp-cli install --dcc-type marmoset --execute --json
+dcc-mcp-cli wait-ready --dcc-type marmoset --timeout-secs 60
+```
+
+The adapter-owned lifecycle below remains the supported path for exact host,
+interpreter, and plugin folder selection; it is not a replacement for the
+standard CLI.
+
 ## Requirements and supported versions
 
 - Marmoset Toolbag **4.03 through 4.x**, or **5.x**.

@@ -40,13 +40,33 @@ assignment, exact-object framing, missing-reference validation, scene save, and
 
 ## Install
 
+Install the official DCC-MCP CLI first. It is the standard installation and
+readiness path for adapters, skills, and live host sessions:
+
+```powershell
+powershell -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+dcc-mcp-cli doctor
+```
+
+Run the universal plan for this adapter. The CLI resolves a published adapter
+release and reports host readiness; review the plan before execution:
+
+```powershell
+dcc-mcp-cli install --dcc-type marmoset
+dcc-mcp-cli install --dcc-type marmoset --execute --json
+dcc-mcp-cli wait-ready --dcc-type marmoset --timeout-secs 60
+```
+
+The package wheel is also published directly. This is a supplement for Python
+environments that need the adapter modules or the exact-plugin-path lifecycle:
+
 ```powershell
 python -m pip install dcc-mcp-marmoset
 ```
 
-In Toolbag, choose **Edit > Plugins > Show User Plugin Folder** and copy that
-folder path. Review a non-mutating install plan with the exact Toolbag binary,
-external interpreter, and copied plugin folder, then execute it:
+For an exact binary, interpreter, or plugin folder, choose **Edit > Plugins >
+Show User Plugin Folder** in Toolbag and copy that path. Review a non-mutating
+adapter-owned plan, then execute it:
 
 ```powershell
 dcc-mcp-marmoset install --json --dry-run `
@@ -64,19 +84,19 @@ plugin starts one host-bound adapter process per Toolbag process; relaunching
 the plugin reuses that runtime. Toolbag requires one visible plugin window to
 keep callbacks alive, so the adapter uses one compact status window with the
 connection state, Toolbag version, loopback port, and stop control. Closing it
-stops the plugin. Run `dcc-mcp-marmoset verify --json` to prove the typed bridge
-ping; installed files alone are not readiness. See [install.md](install.md) for
+stops the plugin. Run `dcc-mcp-cli wait-ready --dcc-type marmoset` and
+`dcc-mcp-marmoset verify --json` to prove readiness and the typed bridge ping;
+installed files alone are not readiness. See [install.md](install.md) for
 status, upgrade, receipt-driven uninstall, rollback, and troubleshooting.
 
 ## Agent workflow
 
-Shell-capable agents use the shared CLI:
+Shell-capable agents use the same official CLI:
 
 ```powershell
 dcc-mcp-cli list
 dcc-mcp-cli search --query "inspect Toolbag scene" --dcc-type marmoset
 dcc-mcp-cli load-skill marmoset-scene --dcc-type marmoset
-dcc-mcp-cli search --query "inspect Toolbag scene" --dcc-type marmoset
 dcc-mcp-cli describe <tool-slug>
 dcc-mcp-cli call <tool-slug> --json '{"max_objects":500}'
 ```
