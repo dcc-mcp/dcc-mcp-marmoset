@@ -7,11 +7,42 @@ Its raw instructions URL is:
 https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-marmoset/main/install.md
 ```
 
+## Standard CLI path
+
+Install the official DCC-MCP CLI from the Core release assets or its installer
+script, then use it for discovery, readiness, and skill loading:
+
+```powershell
+powershell -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+```
+
+The installer adds the CLI to the user `PATH` but does not update the current
+session. Open a **new terminal** before running any `dcc-mcp-cli` command, then
+verify the installation:
+
+```powershell
+dcc-mcp-cli doctor
+dcc-mcp-cli install --dcc-type marmoset
+dcc-mcp-cli install --dcc-type marmoset --execute --json
+```
+
+`install` only installs adapter files; it does not register a running host. A
+`wait-ready` call here would find zero instances and time out. Start the plugin
+as described in [Install](#install) first, then check readiness:
+
+```powershell
+dcc-mcp-cli wait-ready --dcc-type marmoset --timeout-secs 60
+```
+
+The adapter-owned lifecycle below remains the supported path for exact host,
+interpreter, and plugin folder selection; it is not a replacement for the
+standard CLI.
+
 ## Requirements and supported versions
 
 - Marmoset Toolbag **4.03 through 4.x**, or **5.x**.
 - An external Python **3.9+** environment that owns `dcc-mcp-marmoset` and
-  `dcc-mcp-core>=0.20.14,<1.0.0`. Toolbag does not need those packages in its
+  `dcc-mcp-core>=0.22.2,<1.0.0`. Toolbag does not need those packages in its
   embedded Python.
 - Permission to write Toolbag's per-user plugin folder and
   `~/.dcc-mcp/receipts/marmoset.json`.

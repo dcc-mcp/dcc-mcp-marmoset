@@ -6,7 +6,7 @@ description: >-
   host operations. Use for Toolbag scene and camera-output workflows. Not for
   arbitrary Python execution.
 license: MIT
-compatibility: "Marmoset Toolbag 4.03+ or 5.x; Python 3.9+; dcc-mcp-core 0.20.14+"
+compatibility: "Marmoset Toolbag 4.03+ or 5.x; Python 3.9+; dcc-mcp-core 0.22.2+"
 allowed-tools: Python
 metadata:
   dcc-mcp:
