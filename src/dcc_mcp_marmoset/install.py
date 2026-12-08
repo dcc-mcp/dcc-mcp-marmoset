@@ -548,9 +548,20 @@ def _resolve_dcc_path(
     return Path(str(value)).expanduser().resolve() if value else None
 
 
+def _venv_safe_python_path(value: str | Path) -> Path:
+    """Return an absolute interpreter path without following venv symlinks.
+
+    ``Path.resolve()`` follows the ``python`` symlink inside a virtual
+    environment (created by ``uv venv`` or a standard POSIX venv) to the base
+    interpreter and drops access to that venv's site-packages. Lexical
+    normalization with ``os.path.abspath`` keeps the path inside the venv.
+    """
+    return Path(os.path.normpath(os.path.abspath(os.path.expanduser(str(value)))))
+
+
 def _resolve_python(args: argparse.Namespace, receipt: Optional[dict[str, Any]]) -> Path:
     value: Any = args.python or (receipt or {}).get("python") or sys.executable
-    return Path(str(value)).expanduser().resolve()
+    return _venv_safe_python_path(value)
 
 
 def _windows_file_version(path: Path) -> Optional[str]:
@@ -1550,7 +1561,9 @@ def _handle_verify(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
             )
             report["requires_restart"] = requires_restart
             return report, EXIT_REQUIRES_RESTART if requires_restart else EXIT_PREFLIGHT
-        if args.python and args.python.expanduser().resolve() != Path(receipt["python"]).resolve():
+        if args.python and _venv_safe_python_path(args.python) != _venv_safe_python_path(
+            receipt["python"]
+        ):
             raise LifecycleError(
                 EXIT_PREFLIGHT,
                 "preflight",
