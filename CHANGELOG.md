@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.1.4](https://github.com/dcc-mcp/dcc-mcp-marmoset/compare/v0.1.3...v0.1.4) (2026-12-10)
+
+
+### Bug Fixes
+
+* align core baseline and CLI guidance ([7b5bfcb](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/7b5bfcb6c8c90258eb1f23fdf9b5062a197dbeb8))
+* **install:** preserve venv symlink path for --python interpreter ([6192f40](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/6192f408beccf80c4545bc3f49370ad6fa31b268))
+* **install:** preserve venv symlink path for --python interpreter ([f04fb0e](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/f04fb0eb220e62ab6aba1d4d886d3af3bde5b3f9))
+* require DCC-MCP Core 0.22.2 ([e2f00af](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/e2f00af0bc3754317bde2ac73d6c8b4144cef5b8))
+
+
+### Documentation
+
+* correct Marmoset bootstrap diagnostics ([62cec72](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/62cec72242ea0fc0058ba755f5157a1d284a3a62))
+* fix CLI readiness and PATH guidance order ([fbadc0e](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/fbadc0e4df35115e4d3ec176c55a65b1f4c917f6))
+* list Marmoset color output tool ([ebbd23a](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/ebbd23acbd5bec57c386e87e9d911361d9f83a23))
+* qualify Marmoset readiness selection ([2b35048](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/2b35048c6191e98b0b675e4488cac4110efa1424))
+* refresh the generated DCC-MCP host matrix pointer ([26a3947](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/26a39473c5df1947dd840120469044fee76f407e))
+* refresh the generated DCC-MCP host matrix pointer ([7de0df8](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/7de0df8658a1c1d27ed29b8be9b322ee9b52fe92))
+* refresh the generated DCC-MCP host matrix pointer ([#15](https://github.com/dcc-mcp/dcc-mcp-marmoset/issues/15)) ([d0361ed](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/d0361ed833c4f3105ca901367aa979f4047b8f30))
+* scope Marmoset color support to adapter ([0bd3588](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/0bd3588dbbca866cc1b68246b009602e3c24e983))
+* standardize CLI install guidance ([18f66fe](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/18f66fe0c412b6651231fc6839aa52d45123811d))
+
 ## [0.1.3](https://github.com/dcc-mcp/dcc-mcp-marmoset/compare/v0.1.2...v0.1.3) (2026-10-09)
 
 
