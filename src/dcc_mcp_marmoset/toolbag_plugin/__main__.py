@@ -9,6 +9,7 @@ from pathlib import Path
 
 mset = None
 plugin_dir = None
+_BOOTSTRAP_ERROR_NAME = "bootstrap-error.json"
 _MAX_PUBLIC_MESSAGE_CHARS = 512
 _SECRET_RE = re.compile(
     r"(?i)\b(token|password|secret|api[-_]?key|authorization)\b\s*[:=]\s*[^\s,;]+"
@@ -45,7 +46,7 @@ try:
     plugin_path = Path(mset.getPluginPath()).resolve()
     plugin_dir = plugin_path if plugin_path.is_dir() else plugin_path.parent
     _runtime = start_runtime(mset, plugin_dir)
-    bootstrap_error = plugin_dir / "bootstrap-error.json"
+    bootstrap_error = plugin_dir / _BOOTSTRAP_ERROR_NAME
     if bootstrap_error.exists():
         bootstrap_error.unlink()
 except BaseException as exc:
@@ -55,25 +56,25 @@ except BaseException as exc:
         "error_class": _error_type(exc),
         "message": _safe_message(exc),
     }
-    diagnostic_path = (
-        plugin_dir / "bootstrap-error.json"
-        if plugin_dir is not None
-        else Path(tempfile.gettempdir(), f"dcc-mcp-marmoset-plugin-{os.getpid()}.json")
-    )
     try:
+        diagnostic_path = (
+            plugin_dir / _BOOTSTRAP_ERROR_NAME
+            if plugin_dir is not None
+            else Path(tempfile.gettempdir(), f"dcc-mcp-marmoset-plugin-{os.getpid()}.json")
+        )
         diagnostic_path.write_text(
             json.dumps(diagnostic, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
+        diagnostic_name = diagnostic_path.name
     except BaseException:
-        if mset is not None:
-            try:
-                mset.err("DCC-MCP bootstrap diagnostic write failed.")
-            except BaseException:
-                pass
+        diagnostic_name = "unavailable (write failed)"
     if mset is not None:
         try:
-            mset.err("DCC Buddy for Marmoset Toolbag failed to start. See bootstrap-error.json")
+            # Keep the diagnostic marker parseable without exposing a local path.
+            mset.err(
+                f"DCC Buddy for Marmoset Toolbag failed to start; diagnostic: {diagnostic_name}"
+            )
         except BaseException:
             pass
     raise

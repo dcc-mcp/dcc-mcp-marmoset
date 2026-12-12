@@ -513,6 +513,40 @@ def test_toolbag_bootstrap_failure_remains_machine_readable(tmp_path, monkeypatc
     assert diagnostic["error_class"] == "RuntimeError"
     assert "injected bootstrap failure" in diagnostic["message"]
     assert errors and "diagnostic:" in errors[-1]
+    assert errors[0] == (
+        "DCC Buddy for Marmoset Toolbag failed to start; diagnostic: bootstrap-error.json"
+    )
+    assert errors[-1].split("diagnostic: ", 1)[1] == install.BOOTSTRAP_ERROR_NAME
+
+
+@pytest.mark.parametrize("write_fails", [False, True])
+def test_bootstrap_reports_actual_fallback_or_write_failure(tmp_path, monkeypatch, write_fails):
+    errors = []
+    original = RuntimeError("plugin lookup failed: token=private-value")
+
+    def fail_lookup():
+        raise original
+
+    fake_mset = types.SimpleNamespace(getPluginPath=fail_lookup, err=errors.append)
+    monkeypatch.setitem(sys.modules, "mset", fake_mset)
+    monkeypatch.setitem(sys.modules, "_runtime", types.SimpleNamespace(start_runtime=None))
+    monkeypatch.setattr("tempfile.gettempdir", lambda: str(tmp_path))
+    fallback = tmp_path / f"dcc-mcp-marmoset-plugin-{os.getpid()}.json"
+    if write_fails:
+        fallback.mkdir()  # A directory cannot be overwritten with diagnostic JSON.
+
+    entrypoint = Path(install.__file__).resolve().parent / "toolbag_plugin" / "__main__.py"
+    with pytest.raises(RuntimeError) as caught:
+        runpy.run_path(str(entrypoint), run_name="__main__")
+
+    assert caught.value is original
+    expected = "unavailable (write failed)" if write_fails else fallback.name
+    assert errors == [f"DCC Buddy for Marmoset Toolbag failed to start; diagnostic: {expected}"]
+    if not write_fails:
+        diagnostic = json.loads(fallback.read_text(encoding="utf-8"))
+        assert diagnostic["stage"] == "toolbag_plugin_bootstrap"
+        assert "private-value" not in diagnostic["message"]
+        assert "[REDACTED]" in diagnostic["message"]
 
 
 def test_install_documentation_covers_the_public_lifecycle():
