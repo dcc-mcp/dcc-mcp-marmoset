@@ -324,7 +324,7 @@ def test_runtime_window_is_useful_and_compact(monkeypatch, tmp_path):
     try:
         runtime.start()
         window = runtime._lifetime_window
-        assert window.title == "DCC-MCP · Marmoset"
+        assert window.title == "DCC Buddy for Marmoset Toolbag"
         assert [item.text for item in window.elements if item is not None] == [
             "Connected · Agent ready",
             "Toolbag 5022 · 127.0.0.1:" + str(runtime._listener.getsockname()[1]),
@@ -394,7 +394,7 @@ def test_start_runtime_reuses_the_process_runtime(monkeypatch, tmp_path):
 
     assert second is first
     assert len(created) == 1
-    assert mset.logs == ["DCC-MCP Marmoset is already running"]
+    assert mset.logs == ["DCC Buddy for Marmoset Toolbag is already running"]
 
 
 def test_windows_child_is_bound_to_native_ui_control(monkeypatch, tmp_path):
