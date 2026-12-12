@@ -382,7 +382,7 @@ class PluginRuntime:
         self._mset.callbacks.onPeriodicUpdate = self._poll_callback
         self._mset.callbacks.onFrameUpdate = self._poll_callback
         self._mset.callbacks.onShutdownPlugin = self._shutdown_callback
-        self._lifetime_window = self._mset.UIWindow("DCC-MCP · Marmoset")
+        self._lifetime_window = self._mset.UIWindow("DCC Buddy for Marmoset Toolbag")
         self._status_label = self._mset.UILabel("Connected · Agent ready")
         route_label = self._mset.UILabel(
             f"Toolbag {self._mset.getToolbagVersion()} · 127.0.0.1:{port}"
@@ -415,7 +415,7 @@ class PluginRuntime:
             if connection is not None:
                 self._handle_connection(connection)
         if self._child is not None and self._child.poll() is not None:
-            self._mset.err(f"DCC-MCP Marmoset adapter exited. See: {self.log_path}")
+            self._mset.err(f"DCC Buddy for Marmoset Toolbag adapter exited. See: {self.log_path}")
             if self._status_label is not None:
                 self._status_label.text = "Adapter stopped · See log"
             self._child = None
@@ -504,7 +504,7 @@ class PluginRuntime:
                 raise RuntimeError("server_path.txt is missing; reinstall the Toolbag plugin")
             server = Path(path_file.read_text(encoding="utf-8").strip()).expanduser().resolve()
         if not server.is_file():
-            raise RuntimeError(f"DCC-MCP Marmoset server not found: {server}")
+            raise RuntimeError(f"DCC Buddy for Marmoset Toolbag server not found: {server}")
 
         env = dict(os.environ)
         env["DCC_MCP_MARMOSET_BRIDGE_PORT"] = str(port)
@@ -678,7 +678,7 @@ def start_runtime(mset: Any, plugin_dir: Path) -> PluginRuntime:
     """Start at most one adapter runtime inside the current Toolbag process."""
     global _active_runtime
     if _active_runtime is not None and _active_runtime.running:
-        mset.log("DCC-MCP Marmoset is already running")
+        mset.log("DCC Buddy for Marmoset Toolbag is already running")
         return _active_runtime
     if _active_runtime is not None:
         _active_runtime.stop()

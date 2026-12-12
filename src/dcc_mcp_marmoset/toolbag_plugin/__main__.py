@@ -73,7 +73,7 @@ except BaseException as exc:
                 pass
     if mset is not None:
         try:
-            mset.err("DCC-MCP Marmoset failed to start; diagnostic: bootstrap-error.json")
+            mset.err("DCC Buddy for Marmoset Toolbag failed to start. See bootstrap-error.json")
         except BaseException:
             pass
     raise

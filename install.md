@@ -1,4 +1,9 @@
-# Install DCC-MCP Marmoset
+# Install DCC Buddy for Marmoset Toolbag
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-marmoset-icon-dark.svg">
+  <img align="right" src="docs/assets/dcc-buddy-marmoset-icon.svg" width="32" height="32" alt="">
+</picture>
 
 This is the canonical, agent-first Install SOP for the Marmoset Toolbag adapter.
 Its raw instructions URL is:
@@ -9,7 +14,7 @@ https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-marmoset/main/install.md
 
 ## Standard CLI path
 
-Install the official DCC-MCP CLI from the Core release assets or its installer
+Install the official DCC Buddy CLI from the Core release assets or its installer
 script, then use it for discovery, readiness, and skill loading:
 
 ```powershell
@@ -124,7 +129,7 @@ the backup. A commit or receipt failure restores the previous plugin and receipt
 It never performs delete-then-copy replacement.
 
 In Toolbag choose **Edit > Plugins > Refresh**, then launch
-**Edit > Plugins > DCC-MCP**. Keep the compact DCC-MCP status window open;
+**Edit > Plugins > `DCC-MCP`**. Keep the compact DCC Buddy status window open;
 Toolbag only keeps plugin callbacks alive while that window exists.
 
 ## Status
@@ -241,7 +246,7 @@ only when the result reports a locked path or pending cleanup.
   timestamp, bootstrap stage, error class, and a sanitized message; it does not
   contain a traceback. The plugin also reports the failure to Toolbag's error
   log.
-- `sidecar_not_ready`: refresh and launch DCC-MCP in Toolbag, keep its window
+- `sidecar_not_ready`: refresh and launch `DCC-MCP` in Toolbag, keep its window
   open, then repeat `verify`.
 - `windows_file_lock`: save work, close/restart only the reported Toolbag host,
   then repeat the exact structured command.

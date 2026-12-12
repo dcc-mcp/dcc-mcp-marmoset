@@ -1,4 +1,14 @@
-# Brand asset provenance
+# Adapter artwork
+
+The README uses the DCC Buddy companion signature, a plain software name
+and an original workflow illustration. The SVGs have local outlines and
+no embedded vendor logo or raster image. See [source paths and SHA-256
+digests](dcc-buddy.source.json).
+
+## Historical composition
+
+The retained PNG files document the previous artwork. The notes below
+describe that earlier composition and its former SVG wrapper.
 
 `dcc-mcp-marmoset-source.png` is the user-approved ImageGen composition and is
 packaged unchanged inside the self-contained `dcc-mcp-marmoset.svg` wrapper by

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "dcc-mcp-marmoset"
 version = "0.1.4"
-description = "Marmoset Toolbag adapter and typed scene/rendering skills for DCC-MCP"
+description = "DCC Buddy for Marmoset Toolbag — Work with Toolbag scenes and rendering through MCP"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
