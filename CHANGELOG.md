@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.5](https://github.com/dcc-mcp/dcc-mcp-marmoset/compare/v0.1.4...v0.1.5) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for Marmoset Toolbag ([53df95d](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/53df95dccf0a5632b23c5718151faef9bf8d6764))
+* refresh DCC Buddy branding for Marmoset Toolbag ([1232d88](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/1232d8811154269326f96ea82f57f907cbd25438))
+
+
+### Bug Fixes
+
+* preserve the Toolbag bootstrap diagnostic contract ([e96c296](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/e96c2969d69d66c59d8ac101b7e0b79efd81a9e1))
+
 ## [0.1.4](https://github.com/dcc-mcp/dcc-mcp-marmoset/compare/v0.1.3...v0.1.4) (2026-12-10)
 
 
