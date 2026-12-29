@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/dcc-mcp/dcc-mcp-marmoset/compare/v0.1.5...v0.1.6) (2026-12-29)
+
+
+### Documentation
+
+* refresh the DCC Buddy host count and update the CI toolchain pin ([#22](https://github.com/dcc-mcp/dcc-mcp-marmoset/issues/22)) ([4e7f7d7](https://github.com/dcc-mcp/dcc-mcp-marmoset/commit/4e7f7d72a638756c2464160ff94e1eca2bc83c68))
+
 ## [0.1.5](https://github.com/dcc-mcp/dcc-mcp-marmoset/compare/v0.1.4...v0.1.5) (2026-12-12)
 
 
